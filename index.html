@@ -18,7 +18,7 @@ iframe{display:none;border:0;width:100%;height:100%}
 <script>
 var clave='', admin=false, memoria={}, cola=Promise.resolve(), pendientes=0;
 /* PEGA AQUÍ la URL de tu aplicación web de Apps Script (termina en /exec) */
-var API='https://script.google.com/macros/s/AKfycbxwYgtlqT3sPZw54WUcpaDfmB-j_9kB7_mK2Q7thBe_L1q7wm5FBDdf6wxUF3eWnSr7/exec';
+var API='https://script.google.com/macros/s/AKfycbx6mcNKTmR3_Hwse_iUNB3E1hT_gDafTEdX5YWCM6tqYy9DySunNFZ_cl_YuE9eZ58Qqg/exec';
 function servidor(nombre, args){
   return fetch(API, {method:'POST', body:JSON.stringify({f:nombre, args:args})})
     .then(function(r){ return r.json(); })
