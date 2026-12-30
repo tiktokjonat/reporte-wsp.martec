@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interesados en pagar · Martec</title>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#16201c;--mut:#667069;--line:#e3e6e2;--soft:#f0f2ef;--acc:#1d4ed8;--accsoft:#e5eefc;
+--P:#1d4ed8;--C:#4f83e8;--N:#d9971c;--I:#0e8fa8;--D:#b8705a;--X:#b4493f;--O:#8b9096;--S:#aab0b6;--R:#c9cdd1;--sh:0 1px 2px #1a2b2410,0 4px 14px #1a2b2408}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1311;--card:#171c19;--ink:#e9eeeb;--mut:#8f9a94;--line:#262d29;--soft:#1e2420;--acc:#6ea8fe;--accsoft:#172a4a;
+--P:#5b93f5;--C:#8ab4f8;--N:#e8b04a;--I:#45bfd6;--D:#d38a73;--X:#d9695f;--O:#7b8087;--S:#5e656c;--R:#3b4248;--sh:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.hd{max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;gap:14px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:18px}
+.hd h1{font-size:17px;margin:0;line-height:1.2}.hd small{color:var(--mut)}.sp{flex:1}
+.w{max-width:1200px;margin:0 auto;padding:22px 20px 60px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 14px;font:inherit;font-weight:500;cursor:pointer}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{filter:brightness(1.08)}
+.kpis{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:12px}
+@media(max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpis .main{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.kpi{padding:16px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.kpi span{font-size:12px;color:var(--mut);font-weight:500}.kpi b{display:block;font-size:30px;line-height:1.15;margin-top:2px;letter-spacing:-.5px}
+.kpi em{font-style:normal;font-size:12px;color:var(--mut)}
+.kpi.main{background:var(--acc);border-color:var(--acc);color:#fff}.kpi.main::before{display:none}.kpi.main span,.kpi.main em{color:#ffffffcc}.kpi.main b{font-size:46px}
+.ex{margin-top:12px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;color:var(--mut)}
+.ex b{color:var(--ink);font-size:20px;margin-right:6px}.ex .btn{padding:4px 12px;margin-left:auto}.ex span.s b{font-size:13px;margin:0 3px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}@media(max-width:900px){.ex{margin-top:12px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;color:var(--mut)}
+.ex b{color:var(--ink);font-size:20px;margin-right:6px}.ex .btn{padding:4px 12px;margin-left:auto}.ex span.s b{font-size:13px;margin:0 3px 0 0}
+.two{grid-template-columns:1fr}}
+.pn{padding:18px 20px}.pn h3{margin:0 0 12px;font-size:14px}
+.fr{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.fr .b{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}.fr .b i{display:block;height:100%;border-radius:9px;background:var(--c)}.fr b{text-align:right}
+.fr.k{cursor:pointer}.fr.k:hover span{color:var(--acc)}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.sec{margin-top:26px}.sec h2{font-size:16px;margin:0 0 12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;margin-bottom:12px}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;color:var(--mut);padding:7px 12px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer;display:flex;gap:6px;align-items:center}
+.seg button i{font-style:normal;font-size:11px;background:var(--line);border-radius:9px;padding:0 7px;color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}.seg button.on i{background:var(--acc);color:#fff}
+input,select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 11px;font:inherit}
+input{flex:1;min-width:150px}.bar select{max-width:200px}select.on{border-color:var(--acc);background:var(--accsoft)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);font-weight:600;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--soft)}tr:last-child td{border-bottom:0}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;border-radius:99px;font-size:12px;font-weight:500;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.res{color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:520px}
+.as{font-weight:500}.mu{color:var(--mut);font-size:12px;white-space:nowrap}
+.pg{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+.pg div{display:flex;gap:6px}.pg .btn{padding:5px 12px}.pg .btn:disabled{opacity:.4;cursor:default}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+dialog{border:0;border-radius:16px;padding:0;width:min(700px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0007}.dh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.db{padding:16px 20px;overflow:auto;max-height:70vh;display:flex;flex-direction:column;gap:7px;background:var(--soft)}
+.m{max-width:86%;padding:8px 12px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-size:13.5px}
+.m.c{background:var(--card);border:1px solid var(--line);align-self:flex-start}.m.a{background:var(--acc);color:#fff;align-self:flex-end}
+.m small{display:block;opacity:.65;font-size:11px;margin-bottom:2px}
+@media(max-width:700px){.hd{flex-wrap:wrap}.bar select,.bar input{max-width:none;width:100%;flex:1 1 100%}
+thead{display:none}table,tbody,tr,td{display:block;width:100%}tr.r{padding:12px 14px;border-bottom:1px solid var(--line)}tr:last-child{border-bottom:0}
+td{padding:2px 0;border:0}td.as{margin-top:8px}td.mu{display:inline-block;width:auto;margin-right:10px}.res{max-width:none}tr.r:hover td{background:none}}
+
+.tabs{display:flex;gap:4px;background:var(--soft);padding:3px;border-radius:10px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:var(--mut);padding:7px 13px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0002}
+[hidden]{display:none!important}
+.box{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;width:100%;margin-top:12px;padding:16px 18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;border:2px solid var(--acc);background:var(--accsoft)}
+.box b{font-size:38px;line-height:1;color:var(--acc)}.box span{flex:1;min-width:200px}.box strong{display:block;font-size:15px}.box small{color:var(--mut)}.box em{font-style:normal;font-weight:600;color:var(--acc)}
+.box.on{background:var(--acc);color:#fff}.box.on b,.box.on em,.box.on small{color:#fff}
+.chart{display:flex;align-items:flex-end;gap:5px;height:150px;padding-top:18px}
+.chart div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:10px;color:var(--mut)}
+.chart i{display:block;width:100%;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}.chart b{font-size:10px;color:var(--ink);font-weight:600}
+.hm{overflow-x:auto}.hm table{font-size:12px;width:auto;min-width:100%}.hm th,.hm td{padding:7px 8px;text-align:center;white-space:nowrap}
+.hm th:first-child,.hm td:first-child{text-align:left;position:sticky;left:0;background:var(--card);font-weight:500;z-index:1}.hm th:first-child{background:var(--soft)}
+.hm td.v{font-variant-numeric:tabular-nums;border-left:1px solid var(--line)}.hm td.z{color:var(--R)}.hm tr.tt td{font-weight:700;background:var(--soft)}
+.hm th.tc,.hm td.tc{font-weight:700;background:var(--soft)}
+.note2{padding:12px 18px;font-size:12.5px;color:var(--mut);margin-bottom:12px}
+@media(max-width:700px){.hm thead{display:table-header-group}.hm table{display:table}.hm tbody{display:table-row-group}.hm tr{display:table-row}.hm td,.hm th{display:table-cell;width:auto}.hm td:first-child{max-width:130px;white-space:normal}}
+ .al{margin-top:12px;border-top:3px solid var(--X)}.al h3{margin:0 0 2px}.al .note{margin:0 0 12px}
+.al .chips{display:flex;flex-wrap:wrap;gap:8px}.al .chips button{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:8px 12px;font:inherit;cursor:pointer}
+.al .chips button b{font-size:18px;color:var(--c)}.al .chips button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}.al .chips button:disabled{opacity:.45;cursor:default}
+.al .ls{max-height:360px;overflow:auto;margin-top:12px}.al .it{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:10px 2px;cursor:pointer}.al .it:hover{background:var(--soft)}
+.al .it q{display:block;color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+.foot{font-size:12px;color:var(--mut);margin-top:22px;max-width:780px}
+.m mark{background:#c62828;color:#fff;padding:0 3px;border-radius:4px}.m.riesgo{border:2px solid #c62828}
+input[type=date]{color-scheme:light dark}
+html[data-solo] :is(#up,#xf,#del,#ib,#ip,#if){display:none!important}
+</style></head><body>
+<header><div class="hd"><div class="logo">M</div><div><h1>Interesados en pagar</h1><small id="sub"></small></div><nav class="tabs" id="tabs"><button data-v="v1" class="on">Registro</button><button data-v="v2">Actividad diaria</button><button data-v="v3">Contacto con el cliente</button><button data-v="v4">Indicadores</button></nav><div class="sp"></div><button class="btn p" id="up">Subir Excel</button><input type="file" id="xf" accept=".xlsx,.xls" hidden><button class="btn" id="del">Borrar datos</button><button class="btn" id="csv">Descargar CSV</button></div></header>
+<div class="w" id="vacio" hidden><div class="card pn" style="text-align:center;padding:48px 18px"><h3>Todavía no hay datos</h3><p class="mu">Pulsa “Subir Excel” para ver tu reporte.</p></div></div>
+<div class="w" id="v1">
+<div class="card bar"><b>Fechas:</b><label>Desde <input type="date" id="df" class="btn"></label><label>Hasta <input type="date" id="dh" class="btn"></label><button class="btn" id="dx">Ver todo</button><span class="mu" id="dn"></span></div>
+<div class="kpis" id="kp"></div>
+<button class="card box" id="box"></button>
+<div class="card pn al" id="al"></div>
+<div class="card ex" id="ex"></div>
+<div class="two">
+ <div class="card pn"><h3>Del total al interés</h3><div id="fn"></div></div>
+ <div class="card pn"><h3>Interesados por asesor <span class="mu">· clic para filtrar</span></h3><div id="rk"></div></div>
+</div>
+<div class="sec"><h2>Detalle de conversaciones</h2>
+<div class="card bar"><div class="seg" id="seg"></div><select id="more"></select><input id="q" placeholder="Buscar texto, asesor o número…"><select id="as"><option value="">Todos los asesores</option></select><button class="btn p" id="xl">⬇ Descargar Excel</button></div>
+<div class="card"><div class="tw"><table><thead><tr><th>Estado</th><th>Asesor</th><th>Cliente</th><th>Lo que dijo el cliente</th><th>Fecha</th></tr></thead><tbody id="tb"></tbody></table></div><div class="pg"><span id="cnt"></span><div><button class="btn" id="pv">Anterior</button><button class="btn" id="nx">Siguiente</button></div></div></div>
+<p class="foot">Clasificación automática por palabras clave en los mensajes del cliente y las etiquetas del Excel; puede equivocarse. Abre cada fila para confirmarla. “Chat ajeno” agrupa chats internos de asesores, de negocios y de prueba que venían en el archivo.</p></div>
+</div>
+
+<div class="w" id="v2" hidden>
+ <div class="card note2">Se cuenta <b style="color:var(--ink)">una vez cada número distinto por día</b>: si el asesor escribe varias veces al mismo cliente el mismo día, cuenta 1. Solo incluye las conversaciones de este archivo (no toda la actividad del asesor) y deja fuera los chats personales o de prueba.</div>
+ <div class="card bar"><div class="seg" id="mseg"></div><select id="das"></select></div>
+ <div class="kpis" id="dk" style="grid-template-columns:repeat(4,1fr)"></div>
+ <div class="card pn" style="margin-top:12px"><h3 id="dch">Números distintos contactados por día</h3><div class="chart" id="chart"></div></div>
+ <div class="sec"><h2>Detalle por asesor y día</h2><div class="card hm"><table id="hm"></table></div></div>
+</div>
+<div class="w" id="v3" hidden>
+ <div class="card note2">Cuenta los mensajes que el asesor envió <b style="color:var(--ink)">antes de la primera respuesta del cliente</b>. Considera solo conversaciones donde el asesor escribió (excluye chats personales o de prueba).</div>
+ <div class="kpis" id="ck" style="grid-template-columns:repeat(4,1fr)"></div>
+ <div class="two"><div class="card pn"><h3>¿Con cuántos mensajes responde el cliente?</h3><div id="cd"></div></div>
+ <div class="card pn"><h3>Por asesor <span class="mu">· clic para filtrar</span></h3><div class="hm" style="margin:-8px"><table id="ca"></table></div></div></div>
+ <div class="sec"><h2>Detalle por conversación</h2>
+ <div class="card bar"><div class="seg" id="cseg"></div><select id="cas"></select></div>
+ <div class="card"><div class="tw"><table><thead><tr><th>Resultado</th><th>Asesor</th><th>Cliente</th><th>Total msgs del asesor</th><th>Total msgs del cliente</th><th>Asesor envió antes de la 1.ª respuesta</th></tr></thead><tbody id="ctb"></tbody></table></div><div class="pg"><span id="ccnt"></span><div><button class="btn" id="cpv">Anterior</button><button class="btn" id="cnx">Siguiente</button></div></div></div></div>
+</div>
+<div class="w" id="v4" hidden>
+<div class="card bar"><button class="btn p" id="ib">Cargar base y CRM</button><button class="btn" id="ip">Descargar plantilla</button><input type="file" id="if" accept=".xlsx,.xls,.csv" multiple hidden><span class="mu" style="white-space:normal">Los porcentajes se calculan sobre el total de clientes cargados. Se cruzan por numero_cliente.</span></div>
+<div class="kpis" id="i1" style="grid-template-columns:repeat(4,1fr)"></div>
+<div class="two" id="i2"></div>
+<div class="sec"><h2>Resultados de la gestión (CRM)</h2><div class="card hm"><table id="i3"></table></div></div>
+</div>
+<dialog id="dg"><div class="dh"><div><b id="dt" style="font-size:15px"></b><div style="margin-top:6px" id="ds"></div></div><button class="btn" onclick="dg.close()">Cerrar</button></div><div class="db" id="dbd"></div></dialog>
+<script type="application/json" id="dD">{"rows": [], "names": {"P": "Pagó / en proceso de pago", "C": "Compromiso de pago", "N": "Interesado, negocia monto o plazo", "I": "Pide información", "D": "Rechaza", "X": "No interesado / equivocado", "O": "Excluido (personal, interno o prueba)", "S": "Sin señal clara", "R": "Sin respuesta del cliente"}}</script>
+<script type="application/json" id="dA">{"daily": [], "conv": [], "tot": {}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script type="text/plain" id="app">
+/* filtro por fechas: según la fecha del primer mensaje (columna Fecha) */
+let DF='',DH='';try{DF=sessionStorage.getItem('df')||'';DH=sessionStorage.getItem('dh')||''}catch(e){}
+function enRango(f){return(!DF||f>=DF)&&(!DH||f<=DH)}
+const D=JSON.parse(document.getElementById('dD').textContent),R=D.rows.filter(r=>enRango(r.f)),N=D.names;
+/* lee la respuesta del cliente según lo que preguntó el asesor */
+function fechaDada(t){
+  const P=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let ase='',tema=false,hallado='',prev='a';
+  for(const m of t.split(/\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)/)){
+    const x=m.match(/^\S+ [^|]*\| (client|adviser): ([\s\S]*)$/);if(!x)continue;
+    const s=P(x[2].split(' | http')[0]).trim();
+    if(x[1]==='adviser'){if(s.startsWith('[envio'))continue;ase=prev==='a'?ase+' '+s:s;prev='a';
+      if(/\b(pag[oa]\w*|cancel\w+|monto|deuda|deposit\w+|cuota|campana|descuento)\b/.test(s))tema=true;continue}
+    prev='c';
+    if(/\bno (puedo|podre|voy|tengo|debo|quiero|se\b|creo|acepto|me interesa)|\b(hoy|manana) no\b|todavia no se/.test(s)){hallado='';continue}
+    /* el asesor indica cuándo ir a pagar y el cliente acepta */
+    if(/^(ok\w*|ya|si|listo|claro|esta bien|de acuerdo)\b/.test(s)&&!/\b(aviso|confirmo|consulto)\b/.test(s)&&
+      /(estar en el banco|(acerca\w*|vaya|ir) al banco|libere su deuda|(debe|tiene que|para que) (pagar|cancelar)|realice (el|su) (pago|deposito))/.test(ase)&&
+      /\b(hoy|manana|lunes|martes|miercoles|jueves|viernes|sabado|domingo|el \d{1,2}|primera hora)\b/.test(ase)){hallado=x[2].split(' | http')[0].trim()+' (aceptó la fecha propuesta por el asesor)';continue}
+    if(!tema||/llam|reunion/.test(ase)||/\b(aviso|avisare|confirmo|confirmare|consulto|averiguo)\b/.test(s))continue;
+    const pidio=/fecha|cuando|que dia|semana que viene|(cuenta|tiene) (ya )?(con )?el (monto|dinero)|(puede|podra|va a) (pagar|cancelar|depositar)/.test(ase);
+    const fecha=/\b(el|para el|este) (dia )?([12]?\d|3[01])\b(?! ?(soles|mil|%|cuotas))|quincena|fin(es)? de(l)? (mes|semana)|(proxim[ao]|otra) (semana|mes)|(semana|mes) que vienen?|\b(lunes|martes|miercoles|jueves|viernes|sabado|domingo|manana)\b|^(hoy|el \d{1,2})\b/.test(s.replace(/(por|en) la manana/g,''));
+    const si=/(puede|podra|va a) (pagar|cancelar|depositar)/.test(ase)&&/^(si|claro|ya|ok|de acuerdo)\b/.test(s);
+    if(pidio&&(fecha||si))hallado=x[2].split(' | http')[0].trim();
+  }
+  return hallado;
+}
+R.forEach(r=>{if(!['S','I','N'].includes(r.c))return;const h=fechaDada(r.t);if(h){r.c='C';r.res='Compromiso: '+h}});
+/* habla de cómo pagar: hay señal, aunque no haya fecha */
+R.forEach(r=>{if(r.c!=='S')return;const l=r.t.split(/\n(?=\d{4}-\d\d-\d\d )/).map(m=>(m.split('| client: ')[1]||'').split(' | http')[0].toLowerCase()).filter(Boolean).join(' . ');
+  if(/\b(hacer (el|un) pago|para pagar|(el|mi) pago|mi deuda|en el banco)\b/.test(l)&&!/\bno (puedo|voy|tengo|debo|quiero|me interesa)/.test(l))r.c='I'});
+/* dio su DNI pero la conversación no avanzó: es cliente y hay que retomarlo */
+N.V='Envió DNI, falta seguimiento';document.documentElement.style.setProperty('--V','#8b5cf6');
+R.forEach(r=>{if(r.c!=='S')return;const m=r.t.match(/\| client: (?:(?:mi )?(?:dni(?: es)?)?[\s:.]*)?(\d{8})(?!\d)/i);if(m){r.c='V';r.res='Envió su DNI: '+m[1]}});
+
+const INT=['P','C','N'];const $=id=>document.getElementById(id),cnt=k=>R.filter(r=>r.c===k).length;
+const EX=R.filter(r=>r.c==='O'),tot=R.length-EX.length,resp=R.filter(r=>!['R','O'].includes(r.c)).length,real=resp,int=R.filter(r=>INT.includes(r.c)).length;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+$('sub').textContent=`Feedback Martec · ${R.reduce((m,r)=>r.u>m?r.u:m,'').split('-').reverse().join('/')} · ${tot} conversaciones válidas · ${EX.length} excluidas`;
+$('kp').innerHTML=`<div class="card kpi main"><span>Interesados en pagar</span><b>${int}</b><em>${(int/(real||1)*100).toFixed(0)}% de los ${real} clientes que respondieron</em></div>`+
+['P','C','N','I'].map(k=>`<div class="card kpi" style="--c:var(--${k})"><span>${N[k]}</span><b>${cnt(k)}</b><em>${k==='I'?'no incluidos en el total':'conversaciones'}</em></div>`).join('');
+$('kp').insertAdjacentHTML('afterend',`<div style="margin:12px 0"><p class="mu" style="white-space:normal">El resto de las ${tot} conversaciones válidas (toca una tarjeta para ver la lista):</p><div class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">`+
+['V','R','S','D','X'].map(k=>`<div class="card kpi" style="--c:var(--${k});cursor:pointer" onclick="setF('${k}');$('seg').closest('.sec').scrollIntoView({behavior:'smooth'})"><span>${N[k]}</span><b>${cnt(k)}</b><em>${(cnt(k)/(tot||1)*100).toFixed(0)}% del total</em></div>`).join('')+`</div></div>`);
+const fr=[['Conversaciones válidas',tot,'R','ALL'],['Cliente respondió',resp,'S',null],['Interesados en pagar',int,'C','INT'],['Pagó / en proceso',cnt('P'),'P','P']];
+$('fn').innerHTML=fr.map(([a,b,c,k])=>`<div class="fr ${k?'k':''}" style="--c:var(--${c})" ${k?`onclick="setF('${k}')"`:''}><span>${a}</span><div class="b"><i style="width:${b/(tot||1)*100}%"></i></div><b>${b}</b></div>`).join('')+`<div class="note">No incluye los ${EX.length} chats personales, internos o de prueba.</div>`;
+const rk={};R.filter(r=>INT.includes(r.c)).forEach(r=>rk[r.a]=(rk[r.a]||0)+1);
+const tp=Object.entries(rk).sort((a,b)=>b[1]-a[1]),mx=tp[0]?.[1]||1;
+$("rk").innerHTML=tp.slice(0,7).map(([a,n])=>`<div class="fr k" style="--c:var(--P);grid-template-columns:170px 1fr 30px" data-a="${esc(a)}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a}</span><div class="b"><i style="width:${n/mx*100}%"></i></div><b>${n}</b></div>`).join('')+(tp.length>7?`<div class="note">+ ${tp.length-7} asesores más en el filtro de asesor</div>`:'');
+document.querySelectorAll('#rk .fr').forEach(e=>e.onclick=()=>{$('as').value=e.dataset.a;setF('INT');scrollTo({top:$('seg').offsetTop-40,behavior:'smooth'})});
+const ct=x=>EX.filter(r=>r.x===x).length;
+$('ex').innerHTML=`<div><b>${EX.length}</b>chats excluidos del registro</div><span class="s"><b>${ct('int')}</b>personales o internos del asesor</span><span class="s"><b>${ct('neg')}</b>de negocios o respuestas automáticas</span><span class="s"><b>${ct('test')}</b>de prueba</span><button class="btn" onclick="setF('O')">Ver excluidos</button>`;
+/* interés: pagó, se comprometió, negocia, o escribió que buscará el dinero, quiere pagar o pregunta por su deuda */
+const QUIERE=/\b(buscar(e|emos)?|conseguir(e)?|consigo|juntar(e)?|juntando|reunir(e)?|prestar(e|an)?)\b|(quiero|deseo|quisiera|voy a|para|tengo (la )?intencion de) (poder )?(pagar|cancelar|solucionar|liquidar|regularizar|fraccionar)|\bme interesa|\b(estoy )?interesad[oa]\b|cuanto (es|seria|sale|debo|tengo que)|(mi|la) deuda|descuento|cuotas?\b|beneficio|numero de cuenta|a (que|cual) cuenta|como (pago|puedo pagar|hago para pagar)|carta de no adeudo|(me )?(puede[ns]? llamar|llame(n|me)\b|llamame)|^(si )?acepto\b|conciliar|\b(solo )?tengo (solo )?(s\/ ?)?\d[\d.,]{2,}|(con ese|el|tendre el|tener el) dinero|(saliendo|voy|yendo|camino|acercar\w*) (al|a el|en el) banco|(realic\w+|hacer|hare|paso) (el )?(pago|deposito)|que (be|ve)ne?ficios|que alternativas|por ?ciento|mi carta/m;
+const conInteres=r=>{if(['O','X'].includes(r.c))return false;if(INT.includes(r.c))return true;
+  const s=r.t.split(/\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)/).map(m=>(m.split('| client: ')[1]||'').split(' | http')[0]).filter(Boolean).join('\n')
+    .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/\bno (me interesa|estoy interesad\w|(voy a|quiero|pienso|deseo) (poder )?(pagar|cancelar)|debo|tengo (ninguna )?deuda)/g,' ');
+  return !/\b(yapeo|porfis|halls?|amigaa+)\b/.test(s)&&QUIERE.test(s)};
+const IDS=new Set(R.filter(conInteres).map(r=>r.i));
+const SEG=[['ALL','Todas',tot],['ALG','Con interés',IDS.size],['INT','Interesados',int],['P','Pagó',cnt('P')],['C','Compromiso',cnt('C')],['N','Negocia',cnt('N')],['I','Info',cnt('I')]];
+const MORE=['V','D','X','S','R','O'];
+$('more').innerHTML=`<option value="">Otros estados…</option>`+MORE.map(k=>`<option value="${k}">${k==='O'?'Excluidos (auditoría)':N[k]} (${cnt(k)})</option>`).join('').replace('<option value="O"','<option value="ALL">Todas las válidas ('+tot+')</option><option value="O"');
+let F='ALL',pg=0;const PS=15;
+function setF(k){F=k;pg=0;draw()}
+$('seg').onclick=e=>{const b=e.target.closest('button');if(b){$('more').value='';setF(b.dataset.k)}};
+$('more').onchange=e=>{if(e.target.value)setF(e.target.value)};
+$('q').oninput=()=>{pg=0;draw()};$('as').onchange=()=>{pg=0;draw()};
+const ok=r=>F==='ALG'?IDS.has(r.i):F==='INT'?INT.includes(r.c):F==='ALL'?r.c!=='O':r.c===F;
+function rows(){const q=$('q').value.toLowerCase(),a=$('as').value;return R.filter(r=>ok(r)&&(!a||r.a===a)&&(!q||(r.res+r.a+r.cli+r.t).toLowerCase().includes(q)))}
+function draw(){const L=rows(),pages=Math.max(1,Math.ceil(L.length/PS));pg=Math.min(pg,pages-1);
+$('box').className='card box'+(F==='ALG'?' on':'');
+$('box').innerHTML=`<b>${IDS.size}</b><span><strong>Clientes con interés</strong><small>Buscarán el dinero, quieren pagar o preguntan por su deuda</small></span><em>${F==='ALG'?'Mostrando solo estos · clic para ver todos':'Ver solo estos →'}</em>`;
+$('seg').innerHTML=SEG.map(([k,n,c])=>`<button data-k="${k}" class="${F===k?'on':''}">${n}<i>${c}</i></button>`).join('');
+$('more').className=MORE.includes(F)||F==='ALL'?'on':'';if(!(MORE.includes(F)||F==='ALL'))$('more').value='';
+$('tb').innerHTML=L.length?L.slice(pg*PS,pg*PS+PS).map(r=>`<tr class="r" onclick="open_(${r.i})"><td><span class="tag" style="--c:var(--${r.c})">${N[r.c]}</span></td><td class="as">${r.a}</td><td class="mu">${r.cli}</td><td><div class="res">${esc(r.res)||'—'}</div></td><td class="mu">${r.f}</td></tr>`).join(''):`<tr><td colspan="5" class="empty">Sin resultados con estos filtros</td></tr>`;
+$('cnt').textContent=`${L.length} conversaciones · página ${pg+1} de ${pages}`;$('pv').disabled=pg===0;$('nx').disabled=pg>=pages-1}
+$('box').onclick=()=>{const v=F!=='ALG';$('more').value='';$('q').value='';$('as').value='';setF(v?'ALG':'ALL');if(v)$('seg').closest('.sec').scrollIntoView({behavior:'smooth'})};
+$('pv').onclick=()=>{pg--;draw()};$('nx').onclick=()=>{pg++;draw()};
+function open_(i){const r=R.find(x=>x.i===i);$('dt').textContent=r.a+' → '+r.cli;$('ds').innerHTML=`<span class="tag" style="--c:var(--${r.c})">${N[r.c]}</span> <span class="mu">· ${r.f}${r.et?' · etiqueta del sistema: '+r.et:''}</span>`;
+$('dbd').innerHTML=r.t.split(/\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)/).map(m=>{const x=m.match(/^(\S+ \S+?)(?:\.\d+)? \| (client|adviser): ([\s\S]*)$/);if(!x)return`<div class="m a">${esc(m)}</div>`;return`<div class="m ${x[2]==='client'?'c':'a'}"><small>${x[2]==='client'?'Cliente':'Asesor'} · ${x[1].slice(5,16)}</small>${esc(x[3].trim().replace(/\s{3,}/g,' ').slice(0,900))}</div>`}).join('');dg.showModal()}
+$('csv').onclick=()=>{const L=rows(),c=v=>'"'+String(v).replace(/"/g,'""')+'"';const t=[['estado','asesor','cliente','fecha','texto_cliente'].join(',')].concat(L.map(r=>[N[r.c],r.a,r.cli,r.f,r.res].map(c).join(','))).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='interesados_pago.csv';a.click()};
+draw();
+
+const A=JSON.parse(document.getElementById('dA').textContent);
+const show=v=>{['v1','v2','v3'].forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('csv').hidden=v!=='v1';scrollTo(0,0)};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)};
+const asN=[...new Set(A.conv.map(c=>c.a))].sort(),fD=d=>{const x=new Date(d+'T12:00:00');return['dom','lun','mar','mié','jue','vie','sáb'][x.getDay()]+' '+x.getDate()+'/'+(x.getMonth()+1)};
+const CUT='2026-12-01',allD=[...new Set(A.daily.map(x=>x.d))].sort(),cols=allD.filter(d=>d>=CUT);
+let M='n',DA='';
+const ML={n:'Números distintos',m:'Mensajes enviados',nw:'Números nuevos'};
+$('mseg').innerHTML=Object.keys(ML).map(k=>`<button data-k="${k}">${ML[k]}</button>`).join('');
+$('das').innerHTML='<option value="">Todos los asesores</option>'+asN.map(a=>`<option>${a}</option>`).join('');
+$('mseg').onclick=e=>{const b=e.target.closest('button');if(b){M=b.dataset.k;drawD()}};$('das').onchange=e=>{DA=e.target.value;drawD()};
+function drawD(){
+ document.querySelectorAll('#mseg button').forEach(b=>b.classList.toggle('on',b.dataset.k===M));
+ const S=A.daily.filter(x=>!DA||x.a===DA),by={};S.forEach(x=>by[x.d]=(by[x.d]||0)+x[M]);
+ const totM=S.reduce((s,x)=>s+x.m,0),totN=DA?(A.tot[DA]||0):Object.values(A.tot).reduce((a,b)=>a+b,0);
+ const act=new Set(S.filter(x=>x.n>0).map(x=>x.d)).size,sumN=S.reduce((s,x)=>s+x.n,0);
+ $('dk').innerHTML=[['Números distintos contactados',totN,'en el archivo, sin repetir'],['Mensajes enviados',totM,'incluye repeticiones'],['Mensajes por número',(totM/Math.max(totN,1)).toFixed(1),'insistencia promedio'],['Promedio por día activo',(sumN/Math.max(act,1)).toFixed(1),`números distintos · ${act} días`]].map(([a,b,c],i)=>`<div class="card kpi ${i?'':'main'}" style="--c:var(--P)"><span>${a}</span><b>${b}</b><em>${c}</em></div>`).join('');
+ const mx=Math.max(1,...cols.map(d=>by[d]||0));
+ $('dch').textContent=ML[M]+' por día'+(DA?' · '+DA:' · todos los asesores');
+ $('chart').innerHTML=cols.map(d=>`<div title="${fD(d)}: ${by[d]||0}"><b>${by[d]||''}</b><i style="height:${(by[d]||0)/mx*100*.8}%"></i><span>${+d.slice(8)}</span></div>`).join('');
+ const g={};A.daily.forEach(x=>{(g[x.a]=g[x.a]||{})[x.d]=x[M]});
+ const rows=asN.filter(a=>!DA||a===DA).map(a=>{const o=g[a]||{};const before=allD.filter(d=>d<CUT).reduce((s,d)=>s+(o[d]||0),0);const tot=M==='n'?(A.tot[a]||0):Object.values(o).reduce((s,v)=>s+v,0);return{a,o,before,tot}}).sort((x,y)=>y.tot-x.tot);
+ const cm=Math.max(1,...rows.flatMap(r=>cols.map(d=>r.o[d]||0)));
+ const tr=['Total',...cols.map(d=>rows.reduce((s,r)=>s+(r.o[d]||0),0))];
+ $('hm').innerHTML=`<thead><tr><th>Asesor</th><th>Antes 1/12</th>${cols.map(d=>`<th>${fD(d)}</th>`).join('')}<th class="tc">${M==='n'?'Total único':'Total'}</th></tr></thead><tbody>`+rows.map(r=>`<tr><td>${r.a}</td><td class="v ${r.before?'':'z'}">${r.before||'·'}</td>${cols.map(d=>{const v=r.o[d]||0;return`<td class="v ${v?'':'z'}" style="${v?`background:color-mix(in srgb,var(--acc) ${Math.round(v/cm*70)+8}%,transparent)`:''}">${v||'·'}</td>`}).join('')}<td class="v tc">${r.tot}</td></tr>`).join('')+`<tr class="tt"><td>Total del día</td><td class="v">${rows.reduce((s,r)=>s+r.before,0)}</td>${tr.slice(1).map(v=>`<td class="v">${v}</td>`).join('')}<td class="v">${rows.reduce((s,r)=>s+r.tot,0)}</td></tr></tbody>`}
+drawD();
+/* contacto */
+const enF=new Set(R.map(r=>r.i)),OUT=A.conv.filter(c=>enF.has(c.i)&&c.ma>0&&c.c!=='O'),st=c=>c.h===null?'sin':c.h===0?'first':'resp';
+const SL={sin:'Sin respuesta',resp:'Respondió',first:'Cliente escribió primero'};
+const med=a=>{a=[...a].sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:0};
+const rsp=OUT.filter(c=>st(c)==='resp'),sin=OUT.filter(c=>st(c)==='sin'),fst=OUT.filter(c=>st(c)==='first');
+const outN=rsp.length+sin.length;
+$('ck').innerHTML=[['Conversaciones con contacto del asesor',outN,`${fst.length} más donde el cliente escribió primero`],['Respondieron',rsp.length,(rsp.length/(outN||1)*100).toFixed(0)+'% del total'],['Sin respuesta',sin.length,(sin.length/(outN||1)*100).toFixed(0)+'% · recibieron '+(sin.reduce((s,c)=>s+c.ma,0)/Math.max(sin.length,1)).toFixed(1)+' mensajes en promedio'],['Mensajes hasta la 1.ª respuesta',(rsp.reduce((s,c)=>s+c.h,0)/Math.max(rsp.length,1)).toFixed(1),'promedio · mediana '+med(rsp.map(c=>c.h))]].map(([a,b,c],i)=>`<div class="card kpi ${i?'':'main'}" style="--c:var(--${['P','P','X','N'][i]})"><span>${a}</span><b>${b}</b><em>${c}</em></div>`).join('');
+const bk=[['1 mensaje',c=>c.h===1],['2 mensajes',c=>c.h===2],['3 mensajes',c=>c.h===3],['4 a 5 mensajes',c=>c.h>=4&&c.h<=5],['6 o más',c=>c.h>=6]].map(([l,f])=>[l,rsp.filter(f).length,'P']).concat([['Sin respuesta',sin.length,'X']]);
+let acu=0;$('cd').innerHTML=bk.map(([l,n,c],i)=>{if(i<5)acu+=n;return`<div class="fr" style="--c:var(--${c});grid-template-columns:110px 1fr 70px"><span>${l}</span><div class="b"><i style="width:${n/(outN||1)*100}%"></i></div><b>${n} · ${(n/(outN||1)*100).toFixed(0)}%</b></div>`}).join('')+`<div class="note">${(bk.slice(0,2).reduce((s,x)=>s+x[1],0)/(outN||1)*100).toFixed(0)}% respondió con 1 o 2 mensajes del asesor.</div>`;
+let CA='',CF='ALL',cp=0;const CPS=15;
+const per=asN.map(a=>{const o=OUT.filter(c=>c.a===a&&st(c)!=='first'),r=o.filter(c=>st(c)==='resp'),s=o.filter(c=>st(c)==='sin');return{a,n:o.length,r:r.length,h:r.reduce((x,c)=>x+c.h,0)/Math.max(r.length,1),sm:s.reduce((x,c)=>x+c.ma,0)/Math.max(s.length,1),m:o.reduce((x,c)=>x+c.ma,0)}}).filter(x=>x.n).sort((a,b)=>b.n-a.n);
+$('ca').innerHTML=`<thead><tr><th>Asesor</th><th>Conv.</th><th>Respondió</th><th>Msgs hasta rsp.</th><th>Msgs sin rsp.</th></tr></thead><tbody>`+per.map(p=>`<tr class="r" onclick="CA='${p.a.replace(/'/g,"\\'")}';$('cas').value=CA;cp=0;drawC()"><td>${p.a}</td><td class="v">${p.n}</td><td class="v">${(p.r/p.n*100).toFixed(0)}%</td><td class="v">${p.r?p.h.toFixed(1):'·'}</td><td class="v">${p.n-p.r?p.sm.toFixed(1):'·'}</td></tr>`).join('')+`</tbody>`;
+$('cas').innerHTML='<option value="">Todos los asesores</option>'+asN.map(a=>`<option>${a}</option>`).join('');$('cas').onchange=e=>{CA=e.target.value;cp=0;drawC()};
+$('cseg').onclick=e=>{const b=e.target.closest('button');if(b){CF=b.dataset.k;cp=0;drawC()}};
+$('cpv').onclick=()=>{cp--;drawC()};$('cnx').onclick=()=>{cp++;drawC()};
+function drawC(){const L=OUT.filter(c=>(CF==='ALL'||st(c)===CF)&&(!CA||c.a===CA)),pages=Math.max(1,Math.ceil(L.length/CPS));cp=Math.min(cp,pages-1);
+ $('cseg').innerHTML=[['ALL','Todas',OUT.length],['resp','Respondió',rsp.length],['sin','Sin respuesta',sin.length],['first','Cliente primero',fst.length]].map(([k,n,c])=>`<button data-k="${k}" class="${CF===k?'on':''}">${n}<i>${c}</i></button>`).join('');
+ const col={sin:'X',resp:'P',first:'I'};
+ $('ctb').innerHTML=L.slice(cp*CPS,cp*CPS+CPS).map(c=>`<tr class="r" onclick="open_(${c.i})"><td><span class="tag" style="--c:var(--${col[st(c)]})">${SL[st(c)]}</span></td><td class="as">${c.a}</td><td class="mu">${c.cli}</td><td>${c.ma}</td><td>${c.mc}</td><td><b>${c.h?c.h:'—'}</b></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Sin resultados</td></tr>';
+ $('ccnt').textContent=`${L.length} conversaciones · página ${cp+1} de ${pages}`;$('cpv').disabled=cp===0;$('cnx').disabled=cp>=pages-1}
+drawC();
+
+/* alertas de riesgo: se buscan frases en cada mensaje; [clave, nombre, nivel, quién escribe, patrón] */
+const AL=[
+ ['fraude','Fraude o estafa',1,'client',/estaf|fraud|extorsi|suplanta|(es|sera|parece) (un )?(falso|enga[nñ]o)|como se que (es|son) (real|verdad|ustedes)|clonad/],
+ ['cuenta','Pago a cuenta personal',1,'adviser',/(yape|plin)\w*.{0,25}\b9\d{8}\b|(deposit|transfier|yape|plin|abon)\w* a mi\b|a mi (yape|plin|cuenta)|cuenta personal/],
+ ['claves','Pide claves o códigos',1,'adviser',/(envi|mand|bri|dig|dam|pas)\w*.{0,25}\b(clave|cvv|codigo de (verificacion|seguridad))/],
+ ['legal','Denuncia o reclamo',1,'client',/indecopi|\bsbs\b|denunci|demandar|mi abogad|libro de reclamaciones|(hare|poner|presentar) (un |mi )?reclamo/],
+ ['trato','Maltrato del asesor',1,'adviser',/\b(mierda|carajo|imbecil|idiota|estupid\w+|ignorante|sinverguenza|rater[oa]s?|ladron\w*)\b|(usted es|eres) (un |una )?(irresponsable|mentiros\w|estafador\w?|moros\w|conchud\w|fresc[oa])|no (sea|seas) (conchud|fresc|payas|irresponsable|mentiros)|no (tiene|tienes) (verguenza|educacion|palabra)|deje(n)? de (mentir|hacerse)|(llamar|informar|avisar|visitar)\w* a (su|tu|sus) (familia\w*|trabajo|jefe|empleador|vecinos)/],
+ ['falsa','Posible información falsa',1,'adviser',/\b(carcel|ir preso|ira preso|prision|orden de captura|orden de detencion|arresto)\b|la policia|(hoy|manana|en 24 horas|en las proximas horas|de inmediato|inmediatamente)[^.]{0,40}(embargar|embargaremos|incautar|retendremos)|(embargaremos|se (le )?embargara|incautaremos)[^.]{0,40}(hoy|manana|en 24 horas|de inmediato)|(somos|hablo|escribo) (de|del) (el )?(poder judicial|juzgado|fiscalia)|sin (orden judicial|juicio)/],
+ ['desconoce','No reconoce la deuda',2,'client',/no reconozco|nunca (saque|pedi|tuve|solicite)|(esa|la) deuda no es mia|no (tengo|debo) (ninguna |nada de )?deuda|ya (lo |la )?(pague|cancele) hace|siguen cobrando/],
+ ['acoso','Pide no ser contactado',2,'client',/(deje|dejen) de (escribir|llamar|molestar|joder)|no (me )?(vuelvan? a )?(escriban?|llamen?|molesten?)\b|acos[oa]|hostiga|(voy a|los) (bloquear|reportar)/],
+ ['maltrato','Insultos',2,'client',/\b(mierda|carajo|ctm|csm|conchatumadre|imbecil|idiota|ladrones|rateros|hdp)\b/],
+ ['sensible','Situación delicada',3,'client',/fallec|murio|sin trabajo|desemplead|hospital|cancer|operad[oa]\b|enferm/]];
+const plano=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const HL=[];R.filter(r=>r.c!=='O').forEach(r=>{const ya=new Set();
+  r.t.split(/\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)/).forEach(m=>{const x=m.match(/^(\S+) [^|]*\| (client|adviser): ([\s\S]*)$/);if(!x)return;
+    const txt=x[3].split(' | http')[0],s=plano(txt);
+    AL.forEach(([k,n,niv,q,re])=>{if(q===x[2]&&!ya.has(k)&&re.test(s)){ya.add(k);HL.push({k,n,niv,q,i:r.i,a:r.a,na:r.na||'',cli:r.cli,d:x[1],txt})}})})});
+HL.sort((a,b)=>a.niv-b.niv||b.d.localeCompare(a.d));
+const NIV={1:['Alta','X'],2:['Media','N'],3:['Cuidado','I']};let AF='';
+function drawA(){const L=HL.filter(h=>!AF||h.k===AF);
+ $('al').innerHTML=`<h3>Alertas de riesgo (${new Set(HL.map(h=>h.i)).size} conversaciones)</h3><div class="note">Toca un tipo para filtrar y una alerta para leer el chat. Son coincidencias de palabras: confirma antes de actuar.</div><div class="chips">`+
+ AL.map(([k,n,niv])=>{const c=HL.filter(h=>h.k===k).length;return`<button data-k="${k}" class="${AF===k?'on':''}" style="--c:var(--${NIV[niv][1]})" ${c?'':'disabled'}><b>${c}</b>${n}</button>`}).join('')+`</div><div class="ls">`+
+ (L.map(h=>`<button class="it" onclick="open_(${h.i})"><span class="tag" style="--c:var(--${NIV[h.niv][1]})">${NIV[h.niv][0]}</span> <b>${h.n}</b> <span class="mu" style="white-space:normal">${h.d.split('-').reverse().join('/')}</span><span style="display:block;font-size:13px">Asesor: ${esc(h.a)} · <b>${esc(h.na||'sin número')}</b> | Cliente: <b>${esc(h.cli)}</b></span><q>${h.q==='client'?'Cliente':'Asesor'}: ${esc(h.txt.slice(0,220))}</q></button>`).join('')||'<div class="empty">No se detectaron alertas en estos datos.</div>')+'</div>'}
+$('al').onclick=e=>{const b=e.target.closest('[data-k]');if(b){AF=AF===b.dataset.k?'':b.dataset.k;drawA()}};
+drawA();
+
+/* Excel con formato: respeta los filtros activos */
+function dniDe(r){
+  const msgs=r.t.split(/\n(?=\d{4}-\d\d-\d\d )/);
+  /* primero lo que escribió el cliente; si no, el DNI que cita el asesor junto a la palabra DNI */
+  for(const m of msgs){const x=(m.split('| client: ')[1]||'').split(' | http')[0].match(/(?<![\d.,])\d{8}(?![\d.,]?\d)/);if(x)return x[0]}
+  for(const m of msgs){const x=(m.split('| adviser: ')[1]||'').match(/\bDNI\W{0,5}(\d{8})(?!\d)/i);if(x)return x[1]}
+  return'';
+}
+const COLOR={P:['D1FAE5','065F46'],C:['DBEAFE','1E3A8A'],N:['FEF3C7','92400E'],I:['CFFAFE','155E75'],V:['EDE9FE','5B21B6'],D:['FFEDD5','9A3412'],X:['FEE2E2','991B1B'],S:['F1F5F9','334155'],R:['F3F4F6','4B5563'],O:['E5E7EB','374151']};
+$('xl').onclick=async()=>{
+  if(!window.ExcelJS)return alert('No se pudo cargar el generador de Excel. Revisa tu conexión a internet y recarga la página.');
+  const L=rows();if(!L.length)return alert('No hay conversaciones con estos filtros.');
+  const wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Clientes',{views:[{state:'frozen',ySplit:3,showGridLines:false}]});
+  ws.columns=[{width:18},{width:20},{width:38}];
+  const relleno=c=>({type:'pattern',pattern:'solid',fgColor:{argb:'FF'+c}}),borde={style:'thin',color:{argb:'FFD1D5DB'}};
+  const pinta=(c,fondo,letra,extra)=>{c.fill=relleno(fondo);c.font={name:'Calibri',size:11,color:{argb:'FF'+letra},...extra};c.alignment={vertical:'middle',horizontal:'center'};c.border={top:borde,left:borde,bottom:borde,right:borde}};
+  ws.mergeCells('A1:C1');ws.getCell('A1').value='Martec · Reporte de clientes';pinta(ws.getCell('A1'),'1E3A8A','FFFFFF',{bold:true,size:16});ws.getRow(1).height=30;
+  ws.mergeCells('A2:C2');ws.getCell('A2').value=`${L.length} conversaciones · descargado el ${new Date().toLocaleDateString('es-PE')}`;pinta(ws.getCell('A2'),'E5EEFC','1E3A8A',{italic:true});
+  ['DNI','Celular','Estado'].forEach((t,i)=>{const c=ws.getRow(3).getCell(i+1);c.value=t;pinta(c,'1D4ED8','FFFFFF',{bold:true})});ws.getRow(3).height=22;
+  L.forEach((r,n)=>{const f=ws.addRow([dniDe(r)||'Sin DNI',String(r.cli),N[r.c]]),z=n%2?'F8FAFC':'FFFFFF',[fondo,letra]=COLOR[r.c]||COLOR.S;f.height=19;
+    pinta(f.getCell(1),z,f.getCell(1).value==='Sin DNI'?'9CA3AF':'111827');pinta(f.getCell(2),z,'111827');pinta(f.getCell(3),fondo,letra,{bold:true});f.getCell(1).numFmt=f.getCell(2).numFmt='@'});
+  ws.autoFilter={from:'A3',to:'C'+(L.length+3)};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download='clientes_martec.xlsx';a.click();
+};
+
+/* calendario */
+$('df').value=DF;$('dh').value=DH;
+$('dn').textContent=DF||DH?`${R.length} de ${D.rows.length} conversaciones`:'';
+const fija=(a,b)=>{try{sessionStorage.setItem('df',a);sessionStorage.setItem('dh',b)}catch(e){return alert('El navegador no permite aplicar el filtro.')}location.reload()};
+$('df').onchange=$('dh').onchange=()=>{let a=$('df').value,b=$('dh').value;if(a&&b&&a>b)[a,b]=[b,a];fija(a,b)};
+$('dx').onclick=()=>fija('','');
+
+/* carga de Excel */
+function clasif(txt,et){
+  const s=txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  let c=/no soy (el|la|esa|ese|[a-z]+ [a-z]+)\b|no soy$|equivocad/.test(s)&&!/no soy su hij/.test(s)?'X':
+   /\bya (lo )?(pague+|cancele|deposite)\b|estoy pagando (ya|ahora)|(ahi|aqui) (esta|va|le envio|te envio) (el|los|mi) (voucher|comprobante)|\benvio (el )?comprobante|ya esta (pagado|cancelado)/.test(s)?'P':
+   /no debo|no (voy a( poder)?|puedo|quiero|pienso) (pagar|cancelar)|no acepto(?! (links|llamadas))|no me interesa/.test(s)?'D':
+   /(voy|ire|paso|estoy)\b.{0,30}(pagar|cancelar|cancelando|pagando|deposit)|(estoy|voy|camino) (en el|al) banco|\b(pagare|cancelare|depositare)\b|(hoy|manana|temprano|sabado|lunes|semana) (ya )?(lo )?(pago|cancelo)|si (lo )?(pago|cancelo)\b|lo (hare|pago) (el|este|manana|hoy)/.test(s)?'C':
+   /cuota|descuento|rebaja|monto|po[ck]o de dinero|solucion|puedo conseguir|plazo|fraccion/.test(s)?'N':
+   /cuanto|como|donde|informa|coment|carta|\?/.test(s)?'I':'S';
+  if(/intenci[oó]n de pago/i.test(et)&&!['P','D','X'].includes(c))c='C';
+  if(/no interesado/i.test(et))c='X';
+  return c;
+}
+/* Acepta los dos formatos de Excel: Numero_Cliente / Nombre_Asesor y numero_cliente / asesor_nombre */
+function normaliza(f){
+  const o={};for(const k in f)o[k.trim().toLowerCase()]=String(f[k]??'').trim();
+  const crudo=k=>{const h=Object.keys(f).find(x=>x.trim().toLowerCase()===k);return h?String(f[h]??''):''};
+  return{cli:o.numero_cliente||'',asesor:o.nombre_asesor||o.asesor_nombre||'',numAs:o.numero_asesor||o.asesor_numero||'',
+    /* los textos largos llegan partidos en _2 y _3: se unen sin recortar */
+    txt:(crudo('conversacion_texto')+crudo('conversacion_texto_2')+crudo('conversacion_texto_3')).replace(/\r\n?/g,'\n').trim(),
+    et:[o.etiqueta,o.tipificacion].filter(Boolean).join(' · '),wa:o.estado_whatsapp||'',envio:o.fecha_envio_base||o.primer_mensaje_fecha||''};
+}
+const tel=n=>String(n).replace(/\D/g,'').slice(-9);
+/* mensajes que solo escribe alguien del equipo, no un cliente */
+const interno=l=>{const s=l.join('\n');return /academiamartec|speech-wsp|(a|de) (este|mi|tu) client[ea]|mi clienta|\bchicos\b|buscador/i.test(s)||
+  (s.match(/DNI[\s*:]*\d{8,9}[\s*-]+[A-ZÑ]{3,}|💳[\s*]*\d{8}/g)||[]).length>=2||/💳[\s*]*(Estimado cliente: )?(DNI[\s*]*)?\d{8}/i.test(s)};
+const AUTO=/gracias por (tu mensaje|comunicar\w+|contactar\w*|escribir)|nosotros no somos|en este momento no (podemos|estamos)|fuera de(l)? horario/i;
+function unir(filas){
+  const D2=JSON.parse(JSON.stringify(D)),A2=JSON.parse(JSON.stringify(A)),dia={},grupos=new Map(),numAs=new Set();
+  let nuevos=0,act=0,id=D2.rows.reduce((m,r)=>Math.max(m,r.i),0);
+  /* un cliente puede venir en varias filas: se juntan y se ordenan por hora */
+  for(const fila of filas){
+    const f=normaliza(fila);
+    if(f.numAs)numAs.add(tel(f.numAs));
+    if(!f.cli)continue;
+    let g=grupos.get(tel(f.cli));
+    if(!g)grupos.set(tel(f.cli),g={cli:f.cli,msgs:new Map(),filas:[]});
+    g.filas.push(f);
+    for(const m of f.txt.split(/\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)/)){
+      const x=m.match(/^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d+)?) \| (?:[^|\n]*\| )?(client|adviser|coordinator|IA|broadcast): ?([\s\S]*)$/);
+      if(x)g.msgs.set(x[1]+x[2],{ts:x[1],q:x[2]==='coordinator'?'adviser':x[2],m:x[3],a:f.asesor});
+    }
+  }
+  const escribio=(cli,a)=>D2.rows.some(x=>tel(x.cli)===tel(cli)&&x.a===a&&/\| adviser: (?!\[)/.test(x.t));
+  for(const [k9,g] of grupos){
+    const msgs=[...g.msgs.values()].sort((x,y)=>x.ts<y.ts?-1:x.ts>y.ts?1:0);
+    let r=D2.rows.find(x=>tel(x.cli)===k9);
+    const cli=r?r.cli:g.cli,esNuevo=!r,ult=g.filas[g.filas.length-1];
+    const nuevas=msgs.filter(m=>!r||!r.t.includes(m.ts));
+    /* número del asesor: se completa aunque no haya mensajes nuevos */
+    const suAs=(r&&r.a)||([...msgs].reverse().find(m=>m.q==='adviser')||{}).a||ult.asesor;
+    const na=(g.filas.find(f=>f.numAs&&f.asesor===suAs)||{}).numAs||'';
+    if(r&&na&&r.na!==na){r.na=na;act++}
+    if(!nuevas.length&&!esNuevo)continue;
+    const delAs=nuevas.filter(m=>m.q==='adviser');
+    const a=(delAs.length?delAs[delAs.length-1].a:'')||(r?r.a:'')||(msgs.length?msgs[msgs.length-1].a:'')||ult.asesor||'Sin asesor';
+    const et=[...new Set(g.filas.map(f=>f.et).filter(Boolean))].join(' · ');
+    const wa=(g.filas.find(f=>f.wa)||{}).wa||'';
+    const boton=/^ver_informacion/.test(wa)?['I','Pulsó «Ver información»']:/^no_me_interesa/.test(wa)?['X','Pulsó «No me interesa»']:/^mas_tarde/.test(wa)?['S','Pulsó «Más tarde»']:null;
+    const contados=new Set();
+    for(const m of delAs){
+      const as=m.a||a,d=m.ts.slice(0,10),k=as+'|'+d;
+      (dia[k]=dia[k]||{a:as,d,cl:new Set(),nw:new Set(),m:0});dia[k].m++;dia[k].cl.add(cli);
+      if(!escribio(cli,as)){
+        if(!contados.has(as)){contados.add(as);A2.tot[as]=(A2.tot[as]||0)+1;dia[k].nw.add(cli)}
+      }
+    }
+    const lineas=nuevas.map(m=>`${m.ts} | ${m.q==='client'?'client':'adviser'}: ${m.q==='IA'?'[Bot] ':m.q==='broadcast'?'[Envío masivo] ':''}${m.m}`);
+    let v=A2.conv.find(c=>r&&c.i===r.i);
+    if(!r){r={i:++id,cli,t:'',res:'',c:'R',x:'',n:0,f:(msgs[0]?msgs[0].ts:ult.envio).slice(0,10),u:''};D2.rows.push(r);nuevos++}else act++;
+    if(!v){v={i:r.i,cli,ma:0,mc:0,h:null,f:r.f};A2.conv.push(v)}
+    for(const m of nuevas){if(m.q==='adviser')v.ma++;if(m.q==='client'){if(v.h===null)v.h=v.ma;v.mc++}}
+    const delCli=nuevas.filter(m=>m.q==='client').map(m=>m.m.split(' | http')[0].trim());
+    const dice=delCli.filter(s=>s&&!/^[\d\s.-]+$/.test(s));
+    if(delCli.length&&r.c!=='O'){r.c=clasif(dice.join(' . '),et);r.res=dice.slice(-3).join(' / ').slice(0,200)}
+    r.a=v.a=a;r.et=et;r.na=(g.filas.find(f=>f.numAs&&f.asesor===a)||{}).numAs||r.na||'';r.t=[r.t,...lineas].filter(Boolean).join('\n');r.u=nuevas.length?nuevas[nuevas.length-1].ts.slice(0,10):r.f;
+    if(boton&&(r.c==='R'||(esNuevo&&r.c==='S'&&!dice.length))){r.c=boton[0];r.res=boton[1]}
+    else if(esNuevo&&r.c==='R'){r.res=wa==='failed'?'(No se entregó el mensaje)':''}
+    /* chats que no son de clientes */
+    if(r.c!=='O'){
+      const x=numAs.has(k9)?'int':dice.length&&dice.every(s=>AUTO.test(s))?'neg':interno(delCli)?'int':'';
+      if(x){r.c='O';r.x=x}
+    }
+    v.c=r.c;
+  }
+  /* los chats excluidos no cuentan en actividad ni en contacto */
+  const fuera=new Set(D2.rows.filter(r=>r.c==='O').map(r=>r.i));
+  A2.conv.forEach(c=>{if(fuera.has(c.i))c.c='O'});
+  for(const k in dia)for(const c of [...dia[k].cl]){const r=D2.rows.find(x=>x.cli===c);if(r&&r.c==='O'){const x=dia[k];x.cl.delete(c);x.m-=r.t.split('\n').filter(l=>l.startsWith(x.d)&&/\| adviser: (?!\[)/.test(l)).length;if(x.nw.delete(c))A2.tot[x.a]--}}
+  for(const k in dia){const x=dia[k];let o=A2.daily.find(y=>y.a===x.a&&y.d===x.d);
+    if(!o)A2.daily.push(o={a:x.a,d:x.d,n:0,m:0,nw:0});o.n+=x.cl.size;o.m+=x.m;o.nw+=x.nw.size}
+  return{D2,A2,nuevos,act};
+}
+$('del').onclick=async()=>{if($('del').dataset.ok){await bd('readwrite',s=>s.delete('datos'));await bd('readwrite',s=>s.delete('ind'));location.reload()}else{$('del').dataset.ok=1;$('del').textContent='Confirmar borrado'}};
+if(!D.rows.length){['v1','v2','v3','tabs','csv','del'].forEach(x=>$(x).hidden=true);$('vacio').hidden=false;$('sub').textContent='Feedback Martec'}
+$('up').onclick=()=>$('xf').click();
+$('xf').multiple=true;
+$('xf').onchange=async e=>{
+  const files=[...e.target.files];if(!files.length)return;
+  try{
+    /* se leen todos los archivos y se unen antes de clasificar */
+    let filas=[];
+    for(const file of files){
+      const wb=XLSX.read(await file.arrayBuffer()),ws=wb.Sheets.Gestiones||wb.Sheets[wb.SheetNames[0]];
+      const parte=XLSX.utils.sheet_to_json(ws,{defval:'',raw:false});
+      const cab=Object.keys(parte[0]||{}).map(c=>c.trim().toLowerCase());
+      const falta=[['numero_cliente'],['conversacion_texto'],['nombre_asesor','asesor_nombre']].filter(o=>!o.some(c=>cab.includes(c))).map(o=>o.join(' o '));
+      if(falta.length){e.target.value='';return alert('En «'+file.name+'» faltan columnas: '+falta.join(', ')+'. No se cargó ningún archivo.')}
+      filas=filas.concat(parte);
+    }
+    await guardaInd(filas);
+    const {D2,A2,nuevos,act}=unir(filas);
+    if(!nuevos&&!act){alert('Sin mensajes nuevos; indicadores actualizados.');return location.reload()}
+    try{await bd('readwrite',s=>s.put({D:D2,A:A2},'datos'))}catch(x){return alert('El navegador no permitió guardar los datos: '+x.message)}
+    alert(`Listo: ${nuevos} conversaciones nuevas y ${act} actualizadas.`);
+    location.reload();
+  }catch(err){alert('No se pudo leer el Excel: '+err.message)}
+  e.target.value='';
+};
+/* ===== Indicadores ===== */
+{
+const nk=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+const AR={cli:'numero_cliente telefono celular',cta:'cuenta numero_cuenta nro_cuenta',dt:'dt deuda_total deuda saldo_total saldo_deuda monto_deuda saldo',meta:'meta monto_meta',pago:'pago pagos monto_pagado',
+ wa:'estado_whatsapp estado_envio estado_mensaje status_whatsapp estado status',btn:'respuesta_boton boton',dni:'validacion_dni dni_validado',tyc:'terminos_condiciones terminos tyc',av:'avanza_asesor pasa_asesor derivado_asesor',
+ res:'resultado_crm tipificacion_crm resultado_gestion',acu:'monto_acuerdo',pdp:'monto_pdp',ges:'gestiones intentos'};
+const num=v=>{let s=String(v).replace(/[^\d.,-]/g,'');s=/,\d{1,2}$/.test(s)?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'');return parseFloat(s)||0};
+let B={c:{},cols:[]};
+window.guardaInd=async filas=>{
+ B.hdr=[...new Set([...(B.hdr||[]),...Object.keys(filas[0]||{})])];
+ for(const f of filas){const o={};for(const k in f)o[nk(k)]=String(f[k]??'').trim();
+  const g=k=>{for(const a of AR[k].split(' '))if(o[a]){if(!B.cols.includes(k))B.cols.push(k);return o[a]}return''};
+  const t=String(g('cli')).replace(/\D/g,'').slice(-9);if(!t)continue;
+  const c=B.c[t]||(B.c[t]={cu:{}}),cta=g('cta'),m=c.cu[cta]||(c.cu[cta]={});
+  for(const k of['dt','meta','pago','acu','pdp']){const v=g(k);if(v)m[k]=num(v)}
+  const w=nk(g('wa'))+' '+nk(g('btn'));
+  if(/fail|fallid/.test(w))c.fail=1;if(/(^| )(sent|enviado|delivered|entregado|read|leido)/.test(w))c.env=1;
+  if(/delivered|entregado|read|leido/.test(w))c.ent=c.env=1;if(/(^| )(read|leido)/.test(w))c.lei=1;
+  const b=/ver_info/.test(w)?'vi':/mas_tarde/.test(w)?'mt':/no_me_interesa/.test(w)?'ni':'';if(b)c[b]=c.env=c.ent=c.lei=1;
+  let txt='';for(const k in o)if(k.startsWith('conversacion_texto'))txt+=o[k];
+  if(/\| client:/.test(txt))c.resp=1;
+  const ng=num(g('ges'))||(txt.match(/\| adviser:/g)||[]).length;if(ng)c.ges=Math.max(c.ges||0,ng);
+  for(const k of['dni','tyc','av']){const v=nk(g(k));if(v)c[k]=/^(no|0|false|fall|rechaz)|no_exit/.test(v)?0:1}
+  const r=g('res');if(r)c.res=r}
+ await bd('readwrite',s=>s.put(B,'ind'))};
+let C={},INF=new Set();
+const has=k=>B.cols.includes(k)||INF.has(k)||k==='boton'&&(B.cols.includes('wa')||B.cols.includes('btn'));
+function analiza(){
+ C=JSON.parse(JSON.stringify(B.c));INF=new Set();
+ const pone=(c,k,v)=>{if(!B.cols.includes(k)){INF.add(k);if(v!==undefined)c[k]=v}};
+ for(const row of R){const t=String(row.cli).replace(/\D/g,'').slice(-9);if(!t)continue;
+  const c=C[t]||(C[t]={cu:{}});let pideDni=0,dioDni=0,pideT=0,hablo=0,deuda=0;
+  for(const line of row.t.split(/\n(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)/)){
+   const x=line.match(/^[^|]*\| (client|adviser): ([\s\S]*)$/);if(!x)continue;
+   const s=x[2].split(' | http')[0].toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+   if(x[1]==='adviser'){const auto=/^\[(bot|envio masivo)\]/.test(s);c.env=1;
+    if(hablo&&!auto)pone(c,'av',1);
+    if(/\bdni\b/.test(s)&&/ingres|envi|brind|indi|confirm|digit|escrib|valid/.test(s))pideDni=1;
+    if(dioDni&&/no coincide|incorrect|no (se )?(pudo|logro) (validar|verificar)|dni no valido/.test(s))pone(c,'dni',0);
+    else if(dioDni&&/(validad|verificad)[oa]|validacion exitosa|identidad confirmada/.test(s))pone(c,'dni',1);
+    if(/terminos|tratamiento de (sus |tus )?datos|politica de (privacidad|datos)/.test(s))pideT=1;
+    if(/deuda|saldo|importe total|monto total/.test(s))for(const m of s.matchAll(/s\/\.?\s*([\d][\d.,]*\d)/g))deuda=Math.max(deuda,num(m[1]));
+   }else{hablo=1;c.resp=c.ent=c.lei=c.env=1;
+    if(s.length<=60){
+     if(/ver[ _](mas |la )?info/.test(s)){c.vi=1;INF.add('boton')}
+     if(/mas[ _]tarde/.test(s)){c.mt=1;INF.add('boton')}
+     if(/no[ _]me[ _]interesa|no estoy interesad/.test(s)){c.ni=1;INF.add('boton')}
+     if(/^\W*no acepto( (los )?terminos.*)?\W*$|rechazo (los )?terminos/.test(s))pone(c,'tyc',0);
+     else if(/^\W*(si,? )?acepto\b|acepto (los )?terminos/.test(s))pone(c,'tyc',1);
+    }
+    if(pideDni&&/(^|\D)\d{8}(\D|$)/.test(s))dioDni=1;
+    if(pideT&&/^\W*(si|de acuerdo|ok|conforme)\W*$/.test(s))pone(c,'tyc',1);
+   }
+  }
+  const ng=(row.t.match(/\| adviser:/g)||[]).length;c.ges=Math.max(c.ges||0,ng);
+  if(deuda&&!B.cols.includes('dt')){INF.add('dt');(c.cu['']||(c.cu['']={})).dt=deuda}
+  if(row.c==='C')c.chatC=1;if(row.c==='P')c.chatP=1;
+ }
+ if(R.length){INF.add('wa');['av'].forEach(k=>{if(!B.cols.includes(k))INF.add(k)})}
+}
+const S=k=>Object.values(C).reduce((s,c)=>s+Object.values(c.cu).reduce((a,m)=>a+(m[k]||0),0),0);
+const sm=(c,k)=>Object.values(c.cu).reduce((a,m)=>a+(m[k]||0),0);
+const soles=v=>'S/ '+v.toLocaleString('es-PE',{maximumFractionDigits:2});
+const pc=(a,b)=>b?(a/b*100).toFixed(1)+'%':'—';
+const cierre=c=>c.chatC||c.chatP||sm(c,'acu')>0||sm(c,'pdp')>0||/acuerdo|cierre|pdp|promesa|convenio/i.test(c.res||'')&&!/sin |no /i.test(c.res);
+const card=(t,v,n)=>`<div class="card kpi" style="--c:var(--acc)"><span>${t}</span><b>${v}</b><em>${n||''}</em></div>`;
+function pinta(){
+ analiza();const L=Object.values(C),n=L.length,f=p=>L.filter(p);
+ const nd=(k,v,t)=>has(k)?card(t[0],v,t[1]):card(t[0],'—','Falta la columna '+AR[k].split(' ')[0]);
+ const ges=f(c=>c.ges),multi=f(c=>c.ges>1).length,conDeuda=f(c=>sm(c,'dt')>0).length;
+ const ctas=L.reduce((s,c)=>s+Object.keys(c.cu).filter(Boolean).length,0);
+ $('i1').innerHTML=card('Clientes',n,'números distintos')+nd('cta',ctas,['Cuentas',''])+nd('dt',soles(S('dt')),['DT (deuda total)',INF.has('dt')?'estimado: montos citados en '+conDeuda+' chats':''])+
+  nd('dt',soles(S('dt')/(conDeuda||1)),['Ticket de deuda','por cliente con deuda'])+nd('meta',soles(S('meta')),['Meta',''])+
+  nd('pago',soles(S('pago')),['Pagos',has('meta')?pc(S('pago'),S('meta'))+' de la meta':''])+
+  card('Cobertura',ges.length,pc(ges.length,n)+' de clientes gestionados')+
+  card('Intensidad',multi,pc(multi,n)+' con 2+ gestiones · '+(ges.reduce((s,c)=>s+c.ges,0)/(ges.length||1)).toFixed(1)+' por gestionado');
+ const sinWaK=()=>B.cols.includes('wa')?'wa':'estado';
+ const fila=([t,k,p])=>{const x=k&&!has(k),q=x?0:f(p).length;return`<tr><td>${t}</td><td class="v">${x?'—':q}</td><td class="v">${x?'<span class="mu">sin dato</span>':pc(q,n)}</td></tr>`};
+ const tabla=(t,a)=>`<div class="card pn"><h3>${t}</h3><table>${a.map(fila).join('')}</table></div>`;
+ const G=[['Envío',[['Gestionados / cargados','',()=>1],['Enviados','wa',c=>c.env],['Entregados','wa',c=>c.ent],['Fallidos por Meta',sinWaK(),c=>c.fail&&!c.ent],['Leídos','wa',c=>c.lei],['No leídos (entregados)',sinWaK(),c=>c.ent&&!c.lei]]],
+  ['Respuestas del cliente',[['Ver información','boton',c=>c.vi],['Más tarde','boton',c=>c.mt],['No me interesa','boton',c=>c.ni],['Lee sin responder',sinWaK(),c=>c.lei&&!c.resp&&!c.vi&&!c.mt&&!c.ni]]],
+  ['Autenticación y continuidad',[['DNI validado','dni',c=>c.dni===1],['DNI fallido','dni',c=>c.dni===0],['Acepta términos','tyc',c=>c.tyc===1],['Rechaza términos','tyc',c=>c.tyc===0],['Avanza a gestión del asesor','av',c=>c.av===1]]]];
+ const sinWa=!B.cols.includes('wa');
+ $('i2').innerHTML=G.map(([t,a])=>tabla(t,a)).join('')+`<div class="card pn"><h3>Según las conversaciones</h3><table>${[['Cliente respondió','',c=>c.resp],['Compromiso de pago','',c=>c.chatC],['Pagó o está pagando','',c=>c.chatP]].map(fila).join('')}</table><p class="note">${sinWa?'Tu Excel no trae estado de envío: Entregados y Leídos cuentan solo a quienes respondieron (mínimo confirmado). Fallidos y no leídos no se pueden saber.':''} DNI, términos y respuestas se detectan por el texto del chat: verifícalos.</p><p class="note">Columnas leídas: ${esc((B.hdr||[]).join(', '))||'vuelve a subir el Excel para verlas'}</p></div>`;
+ const crm=has('res')||has('acu')||has('pdp')||R.length>0;
+ $('i3').innerHTML=`<thead><tr><th>Grupo</th><th>Clientes</th><th>% del total</th><th>Cierres</th><th>Tasa de cierre</th><th>Monto acuerdo</th><th>Ticket PDP</th><th>Pagos</th></tr></thead><tbody>`+
+  [['Todos','',()=>1],...G.flatMap(g=>g[1]).slice(1)].map(([t,k,p])=>{const x=k&&!has(k),l=x?[]:f(p),ci=l.filter(cierre).length,pd=l.filter(c=>sm(c,'pdp')>0),v=(ok,y)=>`<td class="v">${!x&&ok?y:'—'}</td>`;
+   return`<tr><td>${t}</td>${v(1,l.length)}${v(1,pc(l.length,n))}${v(crm,ci)}${v(crm,pc(ci,l.length))}${v(has('acu'),soles(l.reduce((s,c)=>s+sm(c,'acu'),0)))}${v(pd.length,soles(pd.reduce((s,c)=>s+sm(c,'pdp'),0)/pd.length))}${v(has('pago'),soles(l.reduce((s,c)=>s+sm(c,'pago'),0)))}</tr>`}).join('')+'</tbody>';
+}
+const ver=()=>{show('v1');$('v1').hidden=true;$('v4').hidden=false;$('csv').hidden=true;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v==='v4'))};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v==='v4')ver();else{$('v4').hidden=true;show(b.dataset.v)}};
+$('ib').onclick=()=>$('if').click();
+$('if').onchange=async e=>{try{let t=0;for(const file of e.target.files){const wb=XLSX.read(await file.arrayBuffer());for(const h of wb.SheetNames){const a=XLSX.utils.sheet_to_json(wb.Sheets[h],{defval:'',raw:false});t+=a.length;await guardaInd(a)}}pinta();alert(t+' filas leídas.')}catch(x){alert('No se pudo leer el Excel: '+x.message)}e.target.value=''};
+$('ip').onclick=()=>{const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([Object.values(AR).map(a=>a.split(' ')[0])]),'Base');XLSX.writeFile(wb,'plantilla_indicadores.xlsx')};
+bd('readonly',s=>s.get('ind')).then(g=>{if(g){B=g;if(!R.length){['tabs','del'].forEach(x=>$(x).hidden=false);$('vacio').hidden=true;ver()}}else if(R.length){guardaInd(R.map(x=>({numero_cliente:x.cli}))).then(()=>{B.hdr=[];pinta()});return}pinta()});
+}
+
+/* resalta en el chat las frases que activan una alerta */
+const abrirChat=open_;
+open_=i=>{abrirChat(i);const r=R.find(x=>x.i===i);let primero;
+ if(r.c!=='O')$('dbd').querySelectorAll('.m').forEach(b=>{const q=b.classList.contains('c')?'client':'adviser';
+  [...b.childNodes].filter(n=>n.nodeType===3).forEach(n=>{const t=n.data.normalize('NFC'),s=plano(t),hits=[];
+   AL.forEach(([k,nom,niv,quien,re])=>{if(quien!==q)return;for(const m of s.matchAll(new RegExp(re.source,'g')))hits.push([m.index,m.index+m[0].length,nom])});
+   if(!hits.length)return;hits.sort((a,c)=>a[0]-c[0]);const f=document.createDocumentFragment();let p=0;
+   for(const [a,z,nom] of hits){if(z<=p)continue;const k=document.createElement('mark');k.textContent=t.slice(Math.max(a,p),z);k.title=nom;
+    f.append(t.slice(p,Math.max(a,p)),k);p=z;primero=primero||k}
+   f.append(t.slice(p));n.replaceWith(f);b.classList.add('riesgo')})});
+ if(primero)primero.scrollIntoView({block:'center'})};
+</script><script>
+/* los datos viven en Google Drive: la página de entrada (Index) los trae y los guarda */
+function bd(modo,fn){const P=parent.PUENTE,cambios=[];
+const s={get:k=>({result:P.leer(k)}),put:(v,k)=>{cambios.push([k,v]);return{}},delete:k=>{cambios.push([k,null]);return{}}};
+const r=fn(s).result;return P.guardar(cambios).then(()=>r)}
+(async()=>{try{const g=await bd('readonly',s=>s.get('datos'));if(g){dD.textContent=JSON.stringify(g.D);dA.textContent=JSON.stringify(g.A)}}catch(e){alert('No se pudieron leer los datos guardados; se muestran los originales.')}
+const s=document.createElement('script');s.textContent=document.getElementById('app').textContent;document.body.appendChild(s)})();
+</script>
+</body></html>
